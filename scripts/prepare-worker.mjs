@@ -6,7 +6,7 @@ import { unzipSync } from 'fflate'
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const generated = resolve(packageRoot, '.generated')
-const version = process.env.DPS_BROWSER_VERSION || '1.1.1'
+const version = process.env.DPS_BROWSER_VERSION || '1.3.0'
 const asset = `datapack-sandbox-browser-${version}.zip`
 let bytes
 

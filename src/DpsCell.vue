@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import profileIndex from '../.generated/profiles/index.json'
 import ExecutionOutput from './ExecutionOutput.vue'
 import FunctionSourceViewer from './FunctionSourceViewer.vue'
 import PlaygroundActions from './PlaygroundActions.vue'
@@ -59,7 +60,7 @@ const props = withDefaults(defineProps<{
   locale?: PlaygroundLocale
   labels?: Partial<PlaygroundLabels>
 }>(), {
-  version: '26.2',
+  version: profileIndex.default,
   cellId: 'example',
   theme: 'auto',
   readOnly: false,

@@ -5,6 +5,7 @@ import { zlibSync } from 'fflate'
 import type { BrowserSandboxEngine } from '../.generated/kotlin/datapack-sandbox-browser-runtime.mjs'
 import type { BrowserCoreSession } from '*datapack-sandbox-core.js'
 import commandCatalog from '../.generated/vanilla-command-catalog-26.2.json'
+import profileIndex from '../.generated/profiles/index.json'
 import { extractZipEntries, normalizeImportEntries } from './archive'
 import { decodePngTexture, inspectPngTexture } from './png'
 import type {
@@ -232,7 +233,7 @@ const encoder = new TextEncoder()
 const decoder = new TextDecoder()
 const MAX_JAVA_INT = 2_147_483_647
 let engine: CoreBackedBrowserSandboxEngine | undefined
-let version = '26.2'
+let version = profileIndex.default
 let availableProfiles: string[] = []
 let sessionId: string | undefined
 let busy = false
@@ -499,7 +500,7 @@ async function dispatch(request: WorkerRequest): Promise<void> {
 
 async function createSession(request: WorkerRequest): Promise<void> {
   if (engine) throw protocolError('SESSION_EXISTS', 'This Worker already owns a session')
-  version = request.version ?? '26.2'
+  version = request.version ?? profileIndex.default
   const profile = request.profile
   if (!profile || profile.id !== version) throw protocolError('PROFILE_NOT_ALLOWED', `Unknown browser profile '${version}'`)
   availableProfiles = request.availableProfiles ?? [version]
